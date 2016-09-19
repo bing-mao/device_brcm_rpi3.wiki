@@ -65,3 +65,30 @@ and
              } else {
                  format = HAL_PIXEL_FORMAT_RGB_888;
              }
+
+## Enable GLSurfaceView
+Currently mesa3d vc4 build is supporting only following formats.
+* RGB 565, Alpha 0, Depth 24 or 0, Stencil 8 or 0
+* RGB 565, Alpha 0, Depth 24 or 0, Stencil 8 or 0
+
+Then apply following patch under frameworks/base, to modify default EGL config.
+
+    opengl/java/android/opengl/GLSurfaceView.java
+    @@ line 976 @@ public class GLSurfaceView extends SurfaceView implements SurfaceHolder.Callback
+             public SimpleEGLConfigChooser(boolean withDepthBuffer) {
+    -            super(8, 8, 8, 0, withDepthBuffer ? 16 : 0, 0);
+    +            super(8, 8, 8, 8, withDepthBuffer ? 24 : 0, 0);
+             }
+
+Some app will check allocated buffer with EGL config, this hack is needed for them
+    opengl/java/android/opengl/GLSurfaceView.java
+    @@ -951,8 +951,9 @@ public class GLSurfaceView extends SurfaceView implements SurfaceHolder.Callback
+                                   EGL10.EGL_BLUE_SIZE, 0);
+                         int a = findConfigAttrib(egl, display, config,
+                                 EGL10.EGL_ALPHA_SIZE, 0);
+                         if ((r == mRedSize) && (g == mGreenSize)
+    -                            && (b == mBlueSize) && (a == mAlphaSize)) {
+    +                            && (b == mBlueSize) && (a >= mAlphaSize)) {
+                             return config;
+                         }
+                     }
