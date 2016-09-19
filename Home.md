@@ -4,7 +4,7 @@ of supporting a 5 inch LCD panel with touch I bought from Amazon.
 Here is the info of the LCD panel http://www.waveshare.com/wiki/5inch_HDMI_LCD
 
 ##Usage
-Screen resolution : 1280x720
+Screen resolution : 800x480
 Keymap with generic PC keyboard
 * F1 : Home
 * F2 : Back
@@ -15,3 +15,6 @@ Keymap with generic PC keyboard
 Boot the android image and connect wifi or ethernet.
 Check IP address of the board at Settings->About->Status
 At host do 'adb connect [IP address]' 
+
+If you don't have a keyboard, use following command to simulate Back key
+adb shell input keyevent 4
