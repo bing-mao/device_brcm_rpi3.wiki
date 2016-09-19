@@ -35,7 +35,8 @@ apply following patch under frameworks/native
      status_t err = graphicBuffer->initCheck();
 `
 and 
-> `opengl/libs/EGL/eglApi.cpp
+`
+opengl/libs/EGL/eglApi.cpp
 @@ -478,7 +478,7 @@ EGLSurface eglCreateWindowSurface(  EGLDisplay dpy, EGLConfig config,
          cnx->egl.eglGetConfigAttrib(iDpy, config, EGL_ALPHA_SIZE, &a);
          if (a > 0) {
