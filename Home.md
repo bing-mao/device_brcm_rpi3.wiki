@@ -81,6 +81,7 @@ Then apply following patch under frameworks/base, to modify default EGL config.
              }
 
 Some app will check allocated buffer with EGL config, this hack is needed for them
+
     opengl/java/android/opengl/GLSurfaceView.java
     @@ -951,8 +951,9 @@ public class GLSurfaceView extends SurfaceView implements SurfaceHolder.Callback
                                    EGL10.EGL_BLUE_SIZE, 0);
