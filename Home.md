@@ -24,7 +24,9 @@ Currently mesa3d vc4 build is supporting only HAL_PIXEL_FORMAT_BGRA_8888.
 it does not support HAL_PIXEL_FORMAT_RGBX_8888 either, we shall do some
 hack to make sure color is correct and both 2D and 3D work
 apply following patch under frameworks/native
-`libs/gui/GraphicBufferAlloc.cpp
+`
+<source lang="c">
+libs/gui/GraphicBufferAlloc.cpp
 @@ -33,6 +33,7 @@ GraphicBufferAlloc::~GraphicBufferAlloc() {
  
  sp<GraphicBuffer> GraphicBufferAlloc::createGraphicBuffer(uint32_t width,
@@ -35,6 +37,7 @@ apply following patch under frameworks/native
      status_t err = graphicBuffer->initCheck();
 `
 and 
+</source>
 `
 opengl/libs/EGL/eglApi.cpp
 @@ -478,7 +478,7 @@ EGLSurface eglCreateWindowSurface(  EGLDisplay dpy, EGLConfig config,
