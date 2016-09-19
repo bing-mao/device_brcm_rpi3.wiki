@@ -93,3 +93,18 @@ Some app will check allocated buffer with EGL config, this hack is needed for th
                              return config;
                          }
                      }
+
+## Enable SW video decoder
+HW video decoder is not ready yet. SW mode could be used by applying following patch
+under frameworks/av - with limited size & performance.
+
+    media/libstagefright/colorconversion/SoftwareRenderer.cpp
+    @@ line 113 @@ void SoftwareRenderer::resetFormatIfChanged(const sp<AMessage> &format) {
+         case OMX_TI_COLOR_FormatYUV420PackedSemiPlanar:
+         {
+    -            halFormat = HAL_PIXEL_FORMAT_YV12;
+    -            bufWidth = (mCropWidth + 1) & ~1;
+    -            bufHeight = (mCropHeight + 1) & ~1;
+             break;
+         }
+
